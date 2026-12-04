@@ -1,0 +1,47 @@
+from rich.console import Console
+console = Console(highlight=False)
+orange = [255, 165, 0]
+print (orange)
+print(orange[0])
+print(orange[1])
+print(len(orange))
+for channel in orange:
+    print(channel)
+
+def brightness(color):
+    """Calculate the color sum"""
+    total = 0
+
+    for channel in color:
+        total = total + channel
+    return (total)   
+print(brightness(orange))
+print(sum(orange))
+console.print("orange", style="rgb(255,165,0)")
+console.print("teal", style="rgb(0,128,128)")
+teal = [0,128,128]
+def show(name,color) :
+    """Displays colors name and RGB values in it's actual color"""
+    r, g, b = color
+    rgb_style = (f"rgb({r},{g},{b})")
+    console.print(f"{name} {color}", style=rgb_style)
+show("orange", orange)
+show("teal", teal)
+
+# Map pattern
+dimmed = []
+for channel in orange :
+    dimmed_channel =  channel // 2
+    print(dimmed_channel)
+    dimmed.append(dimmed_channel)
+print(dimmed)
+
+def dim(color) :
+    """Dims any RGB color without repeating logic"""
+    dimmed = []
+    for channel in color :
+        dimmed_channel = channel // 2
+        dimmed.append(dimmed_channel)
+    return dimmed
+show("dim orange", dim(orange))
+show("dim teal", dim(teal))
