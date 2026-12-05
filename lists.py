@@ -1,6 +1,8 @@
 from rich.console import Console
 console = Console(highlight=False)
-orange = [255, 165, 0]
+# Tuples and immutability
+orange = (255, 165, 0)
+
 print (orange)
 print(orange[0])
 print(orange[1])
@@ -45,3 +47,27 @@ def dim(color) :
     return dimmed
 show("dim orange", dim(orange))
 show("dim teal", dim(teal))
+
+def lighten(color) :
+    """Lightens and RGB color without repeating logic"""
+    lightened = []
+    for channel in color :
+        lightened_channel = channel + (255 - channel) // 2
+        lightened.append(lightened_channel)
+    return lightened
+show("lighten orange" , lighten(orange))
+show("lighten teal" , lighten(teal))
+
+def invert(color) :
+    """inverts RGB colors to its opposite"""
+    inverted = []
+    for channel in color :
+        inverted_channel = 255 - channel
+        inverted.append(inverted_channel)
+    return inverted
+show("inverted orange" , invert(orange))
+show("inverted teal" , invert(teal))
+
+# AI translation - list comprehension
+from_ai = [255 - channel for channel in orange]
+print(invert(orange) == from_ai)
