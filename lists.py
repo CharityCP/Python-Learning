@@ -71,3 +71,22 @@ show("inverted teal" , invert(teal))
 # AI translation - list comprehension
 from_ai = [255 - channel for channel in orange]
 print(invert(orange) == from_ai)
+
+#Custom color transformation - Deep shade
+def deep_shade(color) :
+    """Turns light RGB blues into deeper versions"""
+    shaded = []
+    for channel in color :
+        shaded_channel = channel // 3
+        shaded.append(shaded_channel)
+    return shaded
+powder_blue = [176, 224, 230]
+light_sky_blue = [135, 206, 250]
+pale_blue = [171, 205, 239]
+show("shaded Powder Blue" , deep_shade(powder_blue))
+show("shaded Light Sky Blue" , deep_shade(light_sky_blue))
+show("shaded Paler Blue" , deep_shade(pale_blue))
+show("shaded Orange" , deep_shade(orange))
+show("shaded Teal" , deep_shade(teal))
+
+
