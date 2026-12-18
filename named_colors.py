@@ -1,5 +1,8 @@
 from palette import colors , show
 from plots import plot_colors
+colors["gold"] = (255,215, 0)
+colors["navy"] = (0, 0, 128)
+
 print(colors["orange"])
 print(colors["orange"][1])
 print(colors["teal"])
@@ -50,3 +53,7 @@ def high_green_short(color_dict) :
         if color[1] >= 128 ] 
 print(high_green(colors) == high_green_short(colors))
 plot_colors(colors, "colors3d.png")
+
+print(f"High red keeps {len(high_red(colors))} colors.")
+print(f"High green keeps {len(high_green(colors))} colors.")
+print(f"Dark colors keeps {len(dark_colors(colors))} colors.")
